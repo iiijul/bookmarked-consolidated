@@ -1,0 +1,1676 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pratinjau Peraturan — Bookmarked Laws · iiijul.id</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F7F7F5;
+      --surface: #FFFFFF;
+      --surface-subtle: #F0F0EC;
+      --ink: #111111;
+      --ink-secondary: #4A4A46;
+      --ink-muted: #73736E;
+      --accent: #C41E14;
+      --accent-soft: rgba(196, 30, 20, 0.08);
+      --hairline: rgba(17, 17, 17, 0.10);
+      --hairline-strong: rgba(17, 17, 17, 0.20);
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      background: rgba(247, 247, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      border: 1px solid rgba(196, 30, 20, 0.28);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+      transition: background-color 120ms var(--ease);
+    }
+
+    .back-link:hover {
+      background: rgba(196, 30, 20, 0.14);
+    }
+
+    .topbar-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 220px;
+      height: 34px;
+      padding: 0 56px 0 32px;
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      transition: border-color 150ms var(--ease);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--ink);
+    }
+
+    .search-count {
+      position: absolute;
+      right: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--ink);
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      background: #2B2B28;
+      border-color: #2B2B28;
+    }
+
+    .btn-toc-mobile {
+      display: none;
+    }
+
+    /* Filter bar */
+    .filter-strip {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .chip {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .chip:hover {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .chip.active {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+
+    /* Layout shell */
+    .shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 96px;
+      max-height: calc(100vh - 116px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .sidebar-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-toc-close {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-toc-close:hover {
+      background: var(--surface-subtle);
+    }
+
+    .toc-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.35);
+      z-index: 55;
+    }
+
+    .toc-backdrop.open {
+      display: block;
+    }
+
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .sidebar-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 4px;
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      line-height: 1.4;
+      transition: background-color 120ms var(--ease), color 120ms var(--ease);
+    }
+
+    .toc-link:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .toc-link.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .toc-link.lvl-1 {
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+
+    .toc-link.lvl-2 {
+      padding-left: 16px;
+    }
+
+    .toc-link.lvl-3 {
+      padding-left: 26px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .toc-page {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Main column */
+    .main {
+      min-width: 0;
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    details {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .cover-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    .cover-subtitle {
+      margin: 0 0 16px;
+      color: var(--ink-secondary);
+      font-size: 15px;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 12px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 16px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 96px;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .sources-list {
+      margin: 0 0 16px;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sources-list li {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      padding-left: 12px;
+      border-left: 2px solid var(--hairline-strong);
+    }
+
+    .sources-list strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .marker {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.78em;
+      vertical-align: super;
+      line-height: 0;
+      margin-left: 1px;
+    }
+
+    .disclaimer {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      background: var(--paper);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline);
+      margin: 0;
+    }
+
+    .credit-colophon {
+      margin: 14px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .page-colophon {
+      margin-top: 8px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .credit-colophon a,
+    .page-colophon a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+
+    .credit-colophon a:hover,
+    .page-colophon a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Amendments summary */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      background: var(--paper);
+      color: var(--ink-secondary);
+      font-weight: 600;
+      border-bottom: 1px solid var(--hairline);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+      color: var(--ink-secondary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .amend-row {
+      cursor: pointer;
+      transition: background-color 120ms var(--ease);
+    }
+
+    .amend-row:hover {
+      background: var(--paper);
+    }
+
+    .pasal-jump,
+    .bab-col {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .bab-col {
+      font-weight: 400;
+      color: var(--ink-secondary);
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .status-badge.is-changed {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Batang Tubuh */
+    .bab-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bab-header {
+      padding: 20px 24px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--ink);
+      border-radius: var(--radius-md);
+      scroll-margin-top: 120px;
+    }
+
+    .bab-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .bab-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .pasal-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      scroll-margin-top: 120px;
+    }
+
+    .pasal-card.is-match {
+      border-color: var(--accent);
+    }
+
+    .pasal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .pasal-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pasal-heading {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .pasal-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .page-ref {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .copy-link {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .copy-link:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .pasal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .block-prose {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .block-ayat,
+    .block-item,
+    .block-letter {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .block-depth-1 {
+      padding-left: 42px;
+      grid-template-columns: 32px minmax(0, 1fr);
+    }
+
+    .block-depth-2 {
+      padding-left: 82px;
+      grid-template-columns: 28px minmax(0, 1fr);
+    }
+
+    .bagian-banner {
+      padding: 12px 16px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      scroll-margin-top: 120px;
+    }
+
+    .block-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .block-text {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    mark {
+      background: rgba(196, 30, 20, 0.14);
+      color: var(--ink);
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    /* Konsiderans & Penjelasan (Mode A) */
+    .kons-section {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kons-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .kons-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .pasal-expl {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--hairline-strong);
+    }
+
+    .pasal-expl summary {
+      cursor: pointer;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 3px 8px;
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      background: var(--paper);
+      user-select: none;
+    }
+
+    .pasal-expl summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .pasal-expl summary:hover {
+      color: var(--ink);
+      border-color: var(--hairline-strong);
+    }
+
+    .pasal-expl-body {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: var(--paper);
+      border-left: 2px solid var(--hairline-strong);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .expl-card {
+      scroll-margin-top: 120px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .expl-block {
+      scroll-margin-top: 120px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .expl-subhead {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+      padding: 8px 12px;
+      background: var(--paper);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .expl-pasal-entry {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .expl-pasal-entry:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .expl-pasal-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    /* Appendices */
+    .app-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .app-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+    }
+
+    .app-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .app-pages {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 24px;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+    }
+
+    /* Mobile <= 781px */
+    @media (max-width: 781px) {
+      .topbar {
+        position: sticky;
+        top: 0;
+      }
+
+      .shell {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        padding: 12px 12px 40px;
+      }
+
+      .topbar-inner {
+        padding: 8px 12px;
+        gap: 8px;
+      }
+
+      .filter-strip {
+        padding: 0 12px 8px;
+        gap: 6px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .chip {
+        flex-shrink: 0;
+      }
+
+      .filter-label {
+        display: none;
+      }
+
+      .sidebar {
+        display: none;
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        max-height: calc(100vh - 24px);
+        z-index: 60;
+        box-shadow: 0 16px 40px rgba(17, 17, 17, 0.22);
+      }
+
+      .sidebar.open {
+        display: block;
+      }
+
+      .btn-toc-mobile,
+      .btn-toc-close {
+        display: inline-flex;
+      }
+
+      .topbar-brand {
+        flex: 1 1 100%;
+        width: 100%;
+      }
+
+      .topbar-controls {
+        width: 100%;
+        gap: 6px;
+        flex-wrap: nowrap;
+      }
+
+      .search-box {
+        order: 0;
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .search-input {
+        width: 100%;
+        min-width: 0;
+        padding: 0 42px 0 30px;
+      }
+
+      .btn-toc-mobile,
+      .btn-primary,
+      .btn-html-dl {
+        padding: 0 9px;
+        font-size: 12px;
+      }
+
+      .cover-title {
+        font-size: 21px;
+      }
+
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px 8px;
+      }
+
+      .stat-item {
+        min-width: 0;
+      }
+
+      .stat-val {
+        font-size: 15px;
+      }
+
+      .card, .pasal-card, .bab-header {
+        padding: 16px;
+      }
+
+      .bab-title {
+        font-size: 18px;
+      }
+
+      /* Stack amendment table rows cleanly on mobile */
+      .table-wrap {
+        border: none;
+      }
+
+      table thead {
+        display: none;
+      }
+
+      table, tbody, tr, td {
+        display: block;
+        width: 100%;
+      }
+
+      .amend-row {
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius-sm);
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        background: var(--paper);
+      }
+
+      .amend-row td {
+        padding: 2px 0;
+        border: none;
+      }
+
+      .amend-row td.bab-col {
+        display: none;
+      }
+
+      .block-ayat,
+      .block-item,
+      .block-letter {
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 6px;
+      }
+
+      .block-depth-1 {
+        padding-left: 34px;
+        grid-template-columns: 22px minmax(0, 1fr);
+      }
+
+      .block-depth-2 {
+        padding-left: 62px;
+        grid-template-columns: 22px minmax(0, 1fr);
+      }
+
+      .app-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <a class="back-link" id="back-link" href="../index.html">← Bookmarked Laws</a>
+        <span class="topbar-title" id="topbar-title">Memuat peraturan…</span>
+      </div>
+      <div class="topbar-controls">
+        <button type="button" class="btn btn-toc-mobile" id="toc-toggle" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          Daftar Isi
+        </button>
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="search-input" class="search-input" placeholder="Cari pasal" aria-label="Cari pasal atau kata" />
+          <span class="search-count" id="search-count"></span>
+        </div>
+        <button type="button" id="html-btn" class="btn btn-html-dl" title="Unduh salinan HTML mandiri (offline)" disabled>
+          HTML
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <a id="pdf-btn" class="btn btn-primary" href="#" target="_blank" rel="noopener">
+          PDF
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="filter-strip" id="filter-strip" style="display:none;">
+      <span class="filter-label">Filter pasal:</span>
+      <button type="button" class="chip active" data-filter="all">Semua</button>
+      <button type="button" class="chip" data-filter="amended">Diubah / disisipkan</button>
+      <button type="button" class="chip" data-filter="r1">Perubahan I (*)</button>
+      <button type="button" class="chip" data-filter="r2">Perubahan II (**)</button>
+    </div>
+  </header>
+
+  <div class="toc-backdrop" id="toc-backdrop"></div>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Daftar Isi Bookmark PDF">
+      <div class="sidebar-header">
+        <span class="sidebar-title">Bookmark PDF</span>
+        <div class="sidebar-header-right">
+          <span class="sidebar-meta" id="toc-meta">0 item</span>
+          <button type="button" class="btn-toc-close" id="toc-close" aria-label="Tutup daftar isi">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Tutup
+          </button>
+        </div>
+      </div>
+      <ul class="toc-list" id="toc-list"></ul>
+    </aside>
+
+    <main class="main" id="main-content">
+      <div class="empty-state">Memuat naskah peraturan…</div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const cfg = window.__BLV_CONFIG__ || {};
+      const params = new URLSearchParams(window.location.search);
+      const docSlug = cfg.doc || params.get("doc") || "uu-ite-konsolidasi";
+      const dataUrl = cfg.dataUrl || `../data/${encodeURIComponent(docSlug)}.json`;
+
+      const state = {
+        data: null,
+        query: "",
+        filter: "all"
+      };
+
+      const elBackLink = document.getElementById("back-link");
+      if (cfg.backUrl && elBackLink) {
+        elBackLink.href = cfg.backUrl;
+      }
+      const elTopTitle = document.getElementById("topbar-title");
+      const elHtmlBtn = document.getElementById("html-btn");
+      const elPdfBtn = document.getElementById("pdf-btn");
+      const elTocList = document.getElementById("toc-list");
+      const elTocMeta = document.getElementById("toc-meta");
+      const elMain = document.getElementById("main-content");
+      const elSearch = document.getElementById("search-input");
+      const elSearchCount = document.getElementById("search-count");
+      const elFilterStrip = document.getElementById("filter-strip");
+      const elSidebar = document.getElementById("sidebar");
+      const elTocToggle = document.getElementById("toc-toggle");
+      const elTocClose = document.getElementById("toc-close");
+      const elTocBackdrop = document.getElementById("toc-backdrop");
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderMarkers(text) {
+        let safe = esc(text);
+        // Format trailing amendment asterisks (*, **, *,**) in Swiss red superscript
+        safe = safe.replace(/(\*{1,2}(?:,\*{1,2})?)(?=\s*$)/g, '<span class="marker">$1</span>');
+        if (state.query) {
+          const qEsc = state.query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          safe = safe.replace(new RegExp(`(${qEsc})`, "gi"), "<mark>$1</mark>");
+        }
+        return safe;
+      }
+
+      function matchesFilter(pasal) {
+        if (state.filter === "all") return true;
+        const hasStatus = Boolean(pasal.status);
+        const hasMarker = Boolean(pasal.marker);
+        const bodyMarkers = pasal.blocks.map(b => b.text).join(" ");
+        if (state.filter === "amended") {
+          return hasStatus || hasMarker || /\*/.test(bodyMarkers);
+        }
+        if (state.filter === "r1") {
+          return (pasal.marker && pasal.marker.includes("*")) || /\*(?!\*)/.test(bodyMarkers) || (pasal.status && /19\/2016|107\/2024/.test(pasal.status));
+        }
+        if (state.filter === "r2") {
+          return (pasal.marker && pasal.marker.includes("**")) || /\*\*/.test(bodyMarkers) || (pasal.status && /1\/2024|41\/2026/.test(pasal.status));
+        }
+        return true;
+      }
+
+      function matchesQuery(pasal) {
+        if (!state.query) return true;
+        const q = state.query.toLowerCase();
+        if (pasal.heading.toLowerCase().includes(q)) return true;
+        if (pasal.status && pasal.status.toLowerCase().includes(q)) return true;
+        return pasal.blocks.some(b => b.text.toLowerCase().includes(q));
+      }
+
+      function renderToc(data) {
+        elTocMeta.textContent = `${data.bookmarkCount} bookmark`;
+        elTocList.innerHTML = data.toc.map(item => {
+          const lvlClass = `lvl-${Math.min(item.level, 3)}`;
+          return `
+            <li>
+              <a class="toc-link ${lvlClass}" href="#${esc(item.target)}" data-target="${esc(item.target)}">
+                <span>${esc(item.title)}</span>
+                <span class="toc-page">${item.page}</span>
+              </a>
+            </li>
+          `;
+        }).join("");
+      }
+
+      function renderMain() {
+        const d = state.data;
+        if (!d) return;
+
+        let html = "";
+        const isFiltered = Boolean(state.query || state.filter !== "all");
+
+        // Cover card (shown when not actively searching)
+        if (!isFiltered) {
+          const sourcesHtml = d.sources.length
+            ? `<ul class="sources-list">${d.sources.map(s => `
+                <li><strong>${esc(s.label)}</strong>${s.marker ? `<span class="marker">${esc(s.marker)}</span>` : ""} — ${esc(s.detail)}</li>
+              `).join("")}</ul>`
+            : "";
+
+          html += `
+            <section class="card" id="sec-cover">
+              <div class="cover-kicker">${d.mode === "consolidated" ? "Naskah Konsolidasi" : "Naskah Peraturan"}</div>
+              <h1 class="cover-title">${esc(d.title)}</h1>
+              ${d.subtitle ? `<p class="cover-subtitle">${esc(d.subtitle)}</p>` : ""}
+              <div class="stats-row">
+                <div class="stat-item"><span class="stat-val">${d.babCount}</span><span class="stat-lbl">BAB</span></div>
+                <div class="stat-item"><span class="stat-val">${d.pasalCount}</span><span class="stat-lbl">Pasal</span></div>
+                <div class="stat-item"><span class="stat-val">${d.bookmarkCount}</span><span class="stat-lbl">Bookmark PDF</span></div>
+                <div class="stat-item"><span class="stat-val">${d.pageCount}</span><span class="stat-lbl">Total halaman</span></div>
+                <div class="stat-item"><span class="stat-val">${esc(d.fileSize)}</span><span class="stat-lbl">Ukuran PDF</span></div>
+              </div>
+              ${sourcesHtml}
+              ${d.disclaimer ? `<p class="disclaimer">${esc(d.disclaimer)}</p>` : ""}
+              <p class="credit-colophon">Dikompilasi &amp; diberi bookmark oleh Julianda Rosyadi · <a href="https://iiijul.id/bookmarked-laws/" target="_blank" rel="noopener">iiijul.id</a></p>
+            </section>
+          `;
+
+          if (d.konsiderans && ((d.konsiderans.menimbang && d.konsiderans.menimbang.length) || (d.konsiderans.mengingat && d.konsiderans.mengingat.length) || d.konsiderans.menetapkan)) {
+            const menimbangItems = (d.konsiderans.menimbang || []).map(x => `<li>${esc(x)}</li>`).join("");
+            const mengingatItems = (d.konsiderans.mengingat || []).map(x => `<li>${esc(x)}</li>`).join("");
+            html += `
+              <section class="card" id="sec-konsiderans">
+                <details>
+                  <summary class="section-head" style="cursor:pointer;list-style:none;margin-bottom:0;">
+                    <h2 class="section-title">Konsiderans (Menimbang &amp; Mengingat)</h2>
+                    <span class="chip" style="display:inline-flex;align-items:center;">Lihat / tutup</span>
+                  </summary>
+                  <div class="kons-section">
+                    ${menimbangItems ? `<div><div class="kons-label">Menimbang</div><ul class="kons-list">${menimbangItems}</ul></div>` : ""}
+                    ${mengingatItems ? `<div><div class="kons-label">Mengingat</div><ul class="kons-list">${mengingatItems}</ul></div>` : ""}
+                    ${d.konsiderans.menetapkan ? `<div><div class="kons-label">MEMUTUSKAN / Menetapkan</div><p class="block-prose">${esc(d.konsiderans.menetapkan)}</p></div>` : ""}
+                  </div>
+                </details>
+              </section>
+            `;
+          }
+
+          if (d.amendments.length) {
+            const openAttr = d.amendments.length <= 25 ? "open" : "";
+            html += `
+              <section class="card" id="sec-amendments">
+                <details ${openAttr}>
+                  <summary class="section-head" style="cursor:pointer;list-style:none;margin-bottom:0;">
+                    <h2 class="section-title">Ringkasan Riwayat Perubahan (${d.amendments.length} Pasal)</h2>
+                    <span class="chip" style="display:inline-flex;align-items:center;">Lihat / tutup</span>
+                  </summary>
+                  <div class="table-wrap" style="margin-top:14px;">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Pasal</th>
+                          <th>BAB</th>
+                          <th>Status</th>
+                          <th>Keterangan</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${d.amendments.map(a => {
+                          const slugId = "pasal-" + a.pasal.replace("Pasal", "").trim().toLowerCase();
+                          return `
+                            <tr class="amend-row" data-jump="${esc(slugId)}">
+                              <td class="pasal-jump">${esc(a.pasal)}${a.marker ? `<span class="marker">${esc(a.marker)}</span>` : ""}</td>
+                              <td class="bab-col">${esc(a.bab)}</td>
+                              <td><span class="status-badge is-changed">${esc(a.status)}</span></td>
+                              <td>${esc(a.note)}</td>
+                            </tr>
+                          `;
+                        }).join("")}
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+              </section>
+            `;
+          }
+        }
+
+        // Batang Tubuh
+        let matchCount = 0;
+        let chaptersHtml = "";
+
+        for (const ch of d.chapters) {
+          const allPasals = [
+            ...ch.pasals,
+            ...ch.bagians.flatMap(b =>
+              b.pasals.map((p, idx) =>
+                idx === 0 && !p.sectionHeading
+                  ? Object.assign({}, p, { sectionHeading: `${b.label} — ${b.title}` })
+                  : p
+              )
+            )
+          ];
+          const visiblePasals = allPasals.filter(p => matchesFilter(p) && matchesQuery(p));
+          if (!visiblePasals.length) continue;
+
+          matchCount += visiblePasals.length;
+
+          const pasalsHtml = visiblePasals.map(p => {
+            const blocksHtml = p.blocks.map(b => {
+              if (b.type === "ayat" || b.type === "item" || b.type === "letter") {
+                const depthClass = b.depth ? ` block-depth-${Math.min(b.depth, 2)}` : "";
+                return `
+                  <div class="block-${b.type}${depthClass}">
+                    <span class="block-num">${esc(b.num)}</span>
+                    <p class="block-text">${renderMarkers(b.text)}</p>
+                  </div>
+                `;
+              }
+              return `<p class="block-prose">${renderMarkers(b.text)}</p>`;
+            }).join("");
+
+            const bagianHtml = p.sectionHeading
+              ? `<div class="bagian-banner">${esc(p.sectionHeading)}</div>`
+              : "";
+
+            const explBlocks = (d.penjelasan && d.penjelasan.pasalDemiPasal && d.penjelasan.pasalDemiPasal[p.id]) || [];
+            const explHtml = explBlocks.length
+              ? `<details class="pasal-expl">
+                  <summary>Penjelasan Pasal</summary>
+                  <div class="pasal-expl-body">
+                    ${explBlocks.map(b => {
+                      if (b.type === "ayat" || b.type === "item" || b.type === "letter") {
+                        const dc = b.depth ? ` block-depth-${Math.min(b.depth, 2)}` : "";
+                        return `<div class="block-${b.type}${dc}"><span class="block-num">${esc(b.num)}</span><p class="block-text">${esc(b.text)}</p></div>`;
+                      }
+                      return `<p class="block-prose">${esc(b.text)}</p>`;
+                    }).join("")}
+                  </div>
+                </details>`
+              : "";
+
+            return `
+              ${bagianHtml}
+              <article class="pasal-card ${state.query ? "is-match" : ""}" id="${esc(p.id)}">
+                <div class="pasal-head">
+                  <div class="pasal-title-group">
+                    <h3 class="pasal-heading">${esc(p.heading)}${p.marker ? `<span class="marker">${esc(p.marker)}</span>` : ""}</h3>
+                    ${p.status ? `<span class="status-badge is-changed">${esc(p.status)}</span>` : ""}
+                  </div>
+                  <div class="pasal-meta">
+                    <span class="page-ref">Hal. ${p.page}</span>
+                    <button type="button" class="copy-link" data-copy-id="${esc(p.id)}" title="Salin tautan pasal" aria-label="Salin tautan ${esc(p.heading)}">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="pasal-body">${blocksHtml}</div>
+                ${explHtml}
+              </article>
+            `;
+          }).join("");
+
+          chaptersHtml += `
+            <section class="bab-section" id="${esc(ch.id)}">
+              <div class="bab-header">
+                <div class="bab-label">${esc(ch.label)} · Hal. ${ch.page}</div>
+                <h2 class="bab-title">${esc(ch.title)}</h2>
+              </div>
+              ${pasalsHtml}
+            </section>
+          `;
+        }
+
+        if (!chaptersHtml) {
+          chaptersHtml = `<div class="empty-state">Tidak ada pasal yang cocok dengan pencarian atau filter saat ini.</div>`;
+        }
+
+        html += `<div id="sec-body">${chaptersHtml}</div>`;
+
+        // Penjelasan section (Mode A)
+        if (!isFiltered && d.penjelasan && ((d.penjelasan.umum && d.penjelasan.umum.length) || (d.penjelasan.pasalDemiPasal && Object.keys(d.penjelasan.pasalDemiPasal).length))) {
+          const umumHtml = (d.penjelasan.umum && d.penjelasan.umum.length)
+            ? `<div class="expl-block" id="penjelasan-umum">
+                <h3 class="expl-subhead">I. UMUM</h3>
+                ${d.penjelasan.umum.map(t => `<p class="block-prose">${esc(t)}</p>`).join("")}
+              </div>`
+            : "";
+
+          let pdpHtml = "";
+          const pdpMap = d.penjelasan.pasalDemiPasal || {};
+          const pdpEntries = [];
+          for (const ch of d.chapters) {
+            const chPasals = [...ch.pasals, ...ch.bagians.flatMap(b => b.pasals)];
+            for (const p of chPasals) {
+              const blks = pdpMap[p.id];
+              if (!blks || !blks.length) continue;
+              const inner = blks.map(b => {
+                if (b.type === "ayat" || b.type === "item" || b.type === "letter") {
+                  const dc = b.depth ? ` block-depth-${Math.min(b.depth, 2)}` : "";
+                  return `<div class="block-${b.type}${dc}"><span class="block-num">${esc(b.num)}</span><p class="block-text">${esc(b.text)}</p></div>`;
+                }
+                return `<p class="block-prose">${esc(b.text)}</p>`;
+              }).join("");
+              pdpEntries.push(`<div class="expl-pasal-entry"><h4 class="expl-pasal-title">${esc(p.heading)}</h4>${inner}</div>`);
+            }
+          }
+          if (pdpEntries.length) {
+            pdpHtml = `<div class="expl-block" id="penjelasan-pasal"><h3 class="expl-subhead">II. PASAL DEMI PASAL</h3>${pdpEntries.join("")}</div>`;
+          }
+
+          html += `
+            <section class="card expl-card" id="sec-penjelasan">
+              <div class="section-head" style="margin-bottom:0;">
+                <h2 class="section-title">Penjelasan Resmi</h2>
+              </div>
+              ${umumHtml}
+              ${pdpHtml}
+            </section>
+          `;
+        }
+
+        // Appendices card
+        if (!isFiltered && d.appendices.length) {
+          html += `
+            <section class="card" id="sec-appendices">
+              <div class="section-head">
+                <h2 class="section-title">Lampiran (${d.appendices.length} Bagian)</h2>
+              </div>
+              <p class="cover-subtitle">Lampiran berisi tabel dan format teknis asli dari peraturan terkait. Unduh berkas PDF lengkap untuk melihat seluruh halaman lampiran beserta bookmark-nya.</p>
+              <div class="app-list">
+                ${d.appendices.map((a, idx) => `
+                  <div class="app-item" id="app-${idx}">
+                    <span class="app-title">${esc(a.title)}</span>
+                    <span class="app-pages">Hal. ${a.page}–${a.pageEnd}</span>
+                  </div>
+                `).join("")}
+              </div>
+              <a class="btn btn-primary" href="${esc(d.pdfUrl)}" target="_blank" rel="noopener">Buka PDF Lengkap (${esc(d.fileSize)}) ↗</a>
+            </section>
+          `;
+        }
+
+        html += `
+          <footer class="page-colophon">
+            <span>Bookmarked Laws · Dikompilasi oleh Julianda Rosyadi</span>
+            <a href="https://iiijul.id/bookmarked-laws/" target="_blank" rel="noopener">iiijul.id/bookmarked-laws</a>
+          </footer>
+        `;
+
+        elMain.innerHTML = html;
+        elSearchCount.textContent = isFiltered ? `${matchCount} pasal` : "";
+        notifyParentHeight();
+      }
+
+      function notifyParentHeight() {
+        if (window.parent !== window) {
+          window.parent.postMessage(
+            { type: "bookmarked-law-height", height: document.documentElement.scrollHeight },
+            "*"
+          );
+        }
+      }
+
+      // Event delegation
+      elMain.addEventListener("click", (e) => {
+        const row = e.target.closest(".amend-row");
+        if (row) {
+          const target = document.getElementById(row.dataset.jump);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        const copyBtn = e.target.closest(".copy-link");
+        if (copyBtn) {
+          const id = copyBtn.dataset.copyId;
+          history.replaceState(null, "", `#${id}`);
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(window.location.href).catch(() => {});
+          }
+        }
+      });
+
+      function openToc() {
+        elSidebar.classList.add("open");
+        if (elTocBackdrop) elTocBackdrop.classList.add("open");
+        elTocToggle.setAttribute("aria-expanded", "true");
+      }
+
+      function closeToc() {
+        elSidebar.classList.remove("open");
+        if (elTocBackdrop) elTocBackdrop.classList.remove("open");
+        elTocToggle.setAttribute("aria-expanded", "false");
+      }
+
+      elTocList.addEventListener("click", (e) => {
+        const link = e.target.closest(".toc-link");
+        if (!link) return;
+        e.preventDefault();
+        elTocList.querySelectorAll(".toc-link.active").forEach(n => n.classList.remove("active"));
+        link.classList.add("active");
+        const target = document.getElementById(link.dataset.target);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        closeToc();
+      });
+
+      elTocToggle.addEventListener("click", () => {
+        if (elSidebar.classList.contains("open")) {
+          closeToc();
+        } else {
+          openToc();
+        }
+      });
+
+      if (elTocClose) {
+        elTocClose.addEventListener("click", closeToc);
+      }
+      if (elTocBackdrop) {
+        elTocBackdrop.addEventListener("click", closeToc);
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && elSidebar.classList.contains("open")) {
+          closeToc();
+        }
+      });
+
+      elFilterStrip.addEventListener("click", (e) => {
+        const chip = e.target.closest(".chip");
+        if (!chip) return;
+        elFilterStrip.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.filter = chip.dataset.filter;
+        renderMain();
+      });
+
+      let searchTimer = null;
+      elSearch.addEventListener("input", () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          state.query = elSearch.value.trim();
+          renderMain();
+        }, 120);
+      });
+
+      elSearch.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          elSearch.value = "";
+          state.query = "";
+          renderMain();
+        }
+      });
+
+      function initWithData(data) {
+        state.data = data;
+        document.title = `${data.shortTitle} — Bookmarked Laws · iiijul.id`;
+        elTopTitle.textContent = data.shortTitle;
+        elPdfBtn.href = data.pdfUrl;
+        if (elHtmlBtn) elHtmlBtn.disabled = false;
+        if (data.amendments.length) {
+          elFilterStrip.style.display = "flex";
+        }
+        renderToc(data);
+        renderMain();
+      }
+
+      if (elHtmlBtn) {
+        elHtmlBtn.addEventListener("click", () => {
+          if (!state.data) return;
+          const clone = document.documentElement.cloneNode(true);
+          const cMain = clone.querySelector("#main-content");
+          const cToc = clone.querySelector("#toc-list");
+          const cSearch = clone.querySelector("#search-input");
+          const cCount = clone.querySelector("#search-count");
+          if (cMain) cMain.innerHTML = '<div class="empty-state">Memuat naskah peraturan…</div>';
+          if (cToc) cToc.innerHTML = "";
+          if (cSearch) cSearch.removeAttribute("value");
+          if (cCount) cCount.textContent = "";
+          clone.querySelectorAll("script").forEach(s => {
+            if (s.textContent && s.textContent.includes("__BLV_CONFIG__")) {
+              s.remove();
+            }
+          });
+          const dataScript = document.createElement("script");
+          const safeJson = JSON.stringify(state.data).replace(/</g, "\\u003c");
+          dataScript.textContent = `window.__BLV_OFFLINE_DATA__ = ${safeJson};`;
+          const cBody = clone.querySelector("body");
+          if (cBody) cBody.insertBefore(dataScript, cBody.lastElementChild);
+
+          const htmlOut = "<!doctype html>\n" + clone.outerHTML;
+          const blob = new Blob([htmlOut], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `${state.data.slug || docSlug}.html`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+      }
+
+      if (window.__BLV_OFFLINE_DATA__) {
+        initWithData(window.__BLV_OFFLINE_DATA__);
+      } else {
+        fetch(dataUrl)
+          .then(r => {
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            return r.json();
+          })
+          .then(initWithData)
+          .catch(err => {
+            elMain.innerHTML = `<div class="empty-state">Gagal memuat data peraturan (${esc(err.message)}).</div>`;
+          });
+      }
+
+      window.addEventListener("resize", notifyParentHeight);
+    })();
+  </script>
+</body>
+</html>
