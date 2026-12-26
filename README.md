@@ -7,6 +7,8 @@ Pipeline & Swiss Editorial reader untuk menata ulang peraturan perundang-undanga
 
 Dikembangkan oleh **Julianda Rosyadi** ([iiijul.id/bookmarked-laws](https://iiijul.id/bookmarked-laws/)).
 
+**Live Demo (GitHub Pages):** https://iiijul.github.io/bookmarked-consolidated/
+
 ---
 
 ## Struktur Repositori
