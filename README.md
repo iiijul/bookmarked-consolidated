@@ -18,7 +18,7 @@ bookmarked-consolidated/
 ├── index.html                  # Halaman indeks demo (siap GitHub Pages)
 ├── viewer/
 │   └── index.html              # Swiss Editorial HTML Reader (online & offline)
-├── data/                       # 7 contoh JSON peraturan domain publik (UU/PP/PMK)
+├── data/                       # 8 contoh JSON peraturan domain publik (UU/PP/Perpres/PMK)
 ├── scripts/
 │   ├── build_preview_json.py   # Ekstraktor PDF -> JSON terstruktur (Mode A & B)
 │   ├── render_swiss_pdf.py     # Generator PDF Swiss Editorial + bookmark + audit
@@ -37,6 +37,7 @@ Seluruh naskah peraturan perundang-undangan resmi Republik Indonesia berstatus *
 
 | Slug | Peraturan | Mode | Struktur |
 |---|---|---|---|
+| `perpres-16-2018-konsolidasi` | Perpres 16/2018 jo. Perpres 12/2021 jo. Perpres 46/2025 | Konsolidasi | 15 BAB, 109 Pasal (15 sisipan), 72 perubahan, 69 bookmark |
 | `pmk-62-2023-konsolidasi` | PMK 62/2023 jo. PMK 107/2024 jo. PMK 41/2026 | Konsolidasi | 11 BAB, 267 Pasal, 73 perubahan, Lampiran I–IV |
 | `uu-ite-konsolidasi` | UU ITE (UU 11/2008 jo. 19/2016 jo. 1/2024) | Konsolidasi | 13 BAB, 63 Pasal, 23 perubahan |
 | `uu-1-2022` | UU 1/2022 — HKPD *(catatan Putusan MK 19/PUU-XXII/2024)* | Tunggal | 12 BAB, 193 Pasal, Penjelasan 193/193 |
