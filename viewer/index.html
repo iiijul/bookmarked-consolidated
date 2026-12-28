@@ -130,9 +130,9 @@
     }
 
     .search-input {
-      width: 220px;
+      width: 240px;
       height: 34px;
-      padding: 0 56px 0 32px;
+      padding: 0 10px 0 32px;
       border: 1px solid var(--hairline-strong);
       border-radius: var(--radius-sm);
       background: var(--surface);
@@ -142,19 +142,62 @@
       transition: border-color 150ms var(--ease);
     }
 
+    .search-input.has-nav {
+      padding-right: 106px;
+    }
+
     .search-input:focus {
       outline: none;
       border-color: var(--ink);
     }
 
-    .search-count {
+    .search-nav {
       position: absolute;
-      right: 8px;
+      right: 4px;
+      display: none;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .search-nav.open {
+      display: inline-flex;
+    }
+
+    .search-count {
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--ink-muted);
       font-variant-numeric: tabular-nums;
+      padding: 0 4px;
+      white-space: nowrap;
       pointer-events: none;
+    }
+
+    .search-step {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 120ms var(--ease), color 120ms var(--ease);
+    }
+
+    .search-step:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    mark.is-current {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 0 3px;
+      border-radius: 3px;
     }
 
     .btn {
@@ -1168,7 +1211,15 @@
         <div class="search-box">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input type="search" id="search-input" class="search-input" placeholder="Cari pasal" aria-label="Cari pasal atau kata" />
-          <span class="search-count" id="search-count"></span>
+          <div class="search-nav" id="search-nav">
+            <span class="search-count" id="search-count"></span>
+            <button type="button" class="search-step" id="search-prev" title="Hasil sebelumnya (Shift+Enter)" aria-label="Hasil sebelumnya">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+            </button>
+            <button type="button" class="search-step" id="search-next" title="Hasil berikutnya (Enter)" aria-label="Hasil berikutnya">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
         </div>
         <button type="button" id="html-btn" class="btn btn-html-dl" title="Unduh salinan HTML mandiri (offline)" disabled>
           HTML
@@ -1221,7 +1272,9 @@
       const state = {
         data: null,
         query: "",
-        filter: "all"
+        filter: "all",
+        matchIndex: 0,
+        marks: []
       };
 
       const elBackLink = document.getElementById("back-link");
@@ -1235,7 +1288,10 @@
       const elTocMeta = document.getElementById("toc-meta");
       const elMain = document.getElementById("main-content");
       const elSearch = document.getElementById("search-input");
+      const elSearchNav = document.getElementById("search-nav");
       const elSearchCount = document.getElementById("search-count");
+      const elSearchPrev = document.getElementById("search-prev");
+      const elSearchNext = document.getElementById("search-next");
       const elFilterStrip = document.getElementById("filter-strip");
       const elSidebar = document.getElementById("sidebar");
       const elTocToggle = document.getElementById("toc-toggle");
@@ -1566,7 +1622,11 @@
         `;
 
         elMain.innerHTML = html;
-        elSearchCount.textContent = isFiltered ? `${matchCount} pasal` : "";
+        if (!state.query) {
+          elSearchCount.textContent = isFiltered ? `${matchCount} pasal` : "";
+          elSearchNav.classList.remove("open");
+          elSearch.classList.remove("has-nav");
+        }
         notifyParentHeight();
       }
 
@@ -1646,23 +1706,70 @@
         elFilterStrip.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
         chip.classList.add("active");
         state.filter = chip.dataset.filter;
+        state.matchIndex = 0;
         renderMain();
+        updateSearchNav(Boolean(state.query));
       });
+
+      function updateSearchNav(shouldScroll) {
+        state.marks = state.query ? Array.from(elMain.querySelectorAll("mark")) : [];
+        if (state.marks.length) {
+          elSearchNav.classList.add("open");
+          elSearch.classList.add("has-nav");
+          focusMatch(state.matchIndex, shouldScroll);
+        } else {
+          elSearchNav.classList.remove("open");
+          elSearch.classList.remove("has-nav");
+          elSearchCount.textContent = "";
+          if (state.query) {
+            elSearchNav.classList.add("open");
+            elSearch.classList.add("has-nav");
+            elSearchCount.textContent = "0 / 0";
+          }
+        }
+      }
+
+      function focusMatch(index, shouldScroll) {
+        if (!state.marks.length) return;
+        state.marks.forEach(m => m.classList.remove("is-current"));
+        const total = state.marks.length;
+        state.matchIndex = ((index % total) + total) % total;
+        const active = state.marks[state.matchIndex];
+        active.classList.add("is-current");
+        elSearchCount.textContent = `${state.matchIndex + 1} / ${total}`;
+        if (shouldScroll) {
+          active.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+
+      if (elSearchPrev) {
+        elSearchPrev.addEventListener("click", () => focusMatch(state.matchIndex - 1, true));
+      }
+      if (elSearchNext) {
+        elSearchNext.addEventListener("click", () => focusMatch(state.matchIndex + 1, true));
+      }
 
       let searchTimer = null;
       elSearch.addEventListener("input", () => {
         clearTimeout(searchTimer);
         searchTimer = setTimeout(() => {
           state.query = elSearch.value.trim();
+          state.matchIndex = 0;
           renderMain();
-        }, 120);
+          updateSearchNav(Boolean(state.query));
+        }, 150);
       });
 
       elSearch.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
+        if (e.key === "Enter" && state.marks.length) {
+          e.preventDefault();
+          focusMatch(state.matchIndex + (e.shiftKey ? -1 : 1), true);
+        } else if (e.key === "Escape") {
           elSearch.value = "";
           state.query = "";
+          state.matchIndex = 0;
           renderMain();
+          updateSearchNav(false);
         }
       });
 
