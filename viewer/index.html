@@ -282,7 +282,61 @@
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .chip-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chip.active .chip-count {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .chip.active .marker {
+      color: #FFD1CC;
+    }
+
+    .filter-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .filter-banner strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .filter-reset {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .filter-reset:hover {
+      background: var(--accent-soft);
     }
 
     .chip:hover {
@@ -1337,21 +1391,104 @@
         return safe;
       }
 
+      function shortLawLabel(label) {
+        const s = String(label || "").trim();
+        const m = s.match(/^(UU|PP|Perpres|PMK|Undang-Undang|Peraturan Pemerintah|Peraturan Presiden|Peraturan Menteri Keuangan)\s+Nomor\s+(\d+)\s+Tahun\s+(\d{4})/i);
+        if (!m) return s;
+        const kindMap = {
+          "undang-undang": "UU",
+          "peraturan pemerintah": "PP",
+          "peraturan presiden": "Perpres",
+          "peraturan menteri keuangan": "PMK"
+        };
+        const raw = m[1];
+        const kind = kindMap[raw.toLowerCase()] || raw;
+        return `${kind} ${m[2]}/${m[3]}`;
+      }
+
+      function hasMarkerToken(str, token) {
+        if (!str || !token) return false;
+        const parts = String(str).split(",").map(x => x.trim());
+        return parts.includes(token);
+      }
+
+      function getAllPasals(data) {
+        const out = [];
+        for (const ch of data.chapters || []) {
+          for (const p of ch.pasals || []) out.push(p);
+          for (const b of ch.bagians || []) {
+            for (const p of b.pasals || []) out.push(p);
+          }
+        }
+        return out;
+      }
+
+      function buildFilterDefs(data) {
+        const all = getAllPasals(data);
+        const defs = [
+          { id: "all", label: "Semua", marker: "", test: () => true },
+          {
+            id: "amended",
+            label: "Berubah",
+            marker: "",
+            test: (p) => Boolean(p.status) || Boolean(p.marker) || p.blocks.some(b => /(\*{1,2}(?:,\*{1,2})?)\s*$/.test(b.text))
+          }
+        ];
+
+        (data.sources || []).forEach((s, idx) => {
+          if (!s.marker) return;
+          const shortLbl = shortLawLabel(s.label);
+          const noYr = (shortLbl.match(/\d+\/\d{4}/) || [""])[0];
+          const tok = s.marker.trim();
+          defs.push({
+            id: `src-${idx}`,
+            label: shortLbl,
+            marker: tok,
+            test: (p) => {
+              if (p.status && noYr && p.status.includes(noYr)) return true;
+              if (hasMarkerToken(p.marker, tok)) return true;
+              return p.blocks.some(b => {
+                const m = String(b.text || "").match(/(\*{1,2}(?:,\*{1,2})?)\s*$/);
+                return m ? hasMarkerToken(m[1], tok) : false;
+              });
+            }
+          });
+        });
+
+        const insertedTest = (p) => Boolean(p.status && /\bdisisipkan\b/i.test(p.status));
+        if (all.some(insertedTest)) {
+          defs.push({ id: "inserted", label: "Sisipan", marker: "", test: insertedTest });
+        }
+        const deletedTest = (p) => Boolean(p.status && /\bdihapus\b/i.test(p.status));
+        if (all.some(deletedTest)) {
+          defs.push({ id: "deleted", label: "Dihapus", marker: "", test: deletedTest });
+        }
+
+        return defs.map(def => ({
+          ...def,
+          count: all.filter(def.test).length
+        }));
+      }
+
+      function renderFilterStrip(data) {
+        state.filterDefs = buildFilterDefs(data);
+        if (!data.amendments || !data.amendments.length) {
+          elFilterStrip.style.display = "none";
+          return;
+        }
+        elFilterStrip.style.display = "flex";
+        elFilterStrip.innerHTML = `<span class="filter-label">Filter:</span>` + state.filterDefs.map(def => `
+          <button type="button" class="chip${state.filter === def.id ? " active" : ""}" data-filter="${esc(def.id)}">
+            <span>${esc(def.label)}${def.marker ? `<span class="marker">${esc(def.marker)}</span>` : ""}</span>
+            <span class="chip-count">${def.count}</span>
+          </button>
+        `).join("");
+      }
+
       function matchesFilter(pasal) {
         if (state.filter === "all") return true;
-        const hasStatus = Boolean(pasal.status);
-        const hasMarker = Boolean(pasal.marker);
-        const bodyMarkers = pasal.blocks.map(b => b.text).join(" ");
-        if (state.filter === "amended") {
-          return hasStatus || hasMarker || /\*/.test(bodyMarkers);
-        }
-        if (state.filter === "r1") {
-          return (pasal.marker && pasal.marker.includes("*")) || /\*(?!\*)/.test(bodyMarkers) || (pasal.status && /19\/2016|107\/2024/.test(pasal.status));
-        }
-        if (state.filter === "r2") {
-          return (pasal.marker && pasal.marker.includes("**")) || /\*\*/.test(bodyMarkers) || (pasal.status && /1\/2024|41\/2026/.test(pasal.status));
-        }
-        return true;
+        const def = (state.filterDefs || []).find(f => f.id === state.filter);
+        return def ? def.test(pasal) : true;
       }
 
       function matchesQuery(pasal) {
@@ -1569,6 +1706,23 @@
           chaptersHtml = `<div class="empty-state">Tidak ada pasal yang cocok dengan pencarian atau filter saat ini.</div>`;
         }
 
+        if (isFiltered) {
+          const activeDef = (state.filterDefs || []).find(f => f.id === state.filter);
+          const parts = [];
+          if (state.filter !== "all" && activeDef) {
+            parts.push(`filter <strong>${esc(activeDef.label)}${activeDef.marker ? ` (${esc(activeDef.marker)})` : ""}</strong>`);
+          }
+          if (state.query) {
+            parts.push(`kata kunci <strong>"${esc(state.query)}"</strong>`);
+          }
+          html += `
+            <div class="filter-banner">
+              <span>Menampilkan <strong>${matchCount} pasal</strong> untuk ${parts.join(" + ")}</span>
+              <button type="button" class="filter-reset" id="filter-reset">Reset filter</button>
+            </div>
+          `;
+        }
+
         html += `<div id="sec-body">${chaptersHtml}</div>`;
 
         // Penjelasan section (Mode A)
@@ -1661,6 +1815,16 @@
 
       // Event delegation
       elMain.addEventListener("click", (e) => {
+        if (e.target.closest("#filter-reset")) {
+          state.filter = "all";
+          state.query = "";
+          state.matchIndex = 0;
+          elSearch.value = "";
+          renderFilterStrip(state.data);
+          renderMain();
+          updateSearchNav(false);
+          return;
+        }
         const row = e.target.closest(".amend-row");
         if (row) {
           const target = document.getElementById(row.dataset.jump);
@@ -1809,9 +1973,7 @@
         elTopTitle.textContent = data.shortTitle;
         elPdfBtn.href = data.pdfUrl;
         if (elHtmlBtn) elHtmlBtn.disabled = false;
-        if (data.amendments.length) {
-          elFilterStrip.style.display = "flex";
-        }
+        renderFilterStrip(data);
         renderToc(data);
         renderMain();
       }
