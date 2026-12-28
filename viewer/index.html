@@ -601,15 +601,55 @@
       color: var(--ink-secondary);
     }
 
+    .amend-table th:first-child,
+    .amend-table td:first-child {
+      width: 210px;
+      min-width: 170px;
+    }
+
+    .amend-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .amend-head-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .amend-bab {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .amend-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .amend-note {
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
     .status-badge {
       display: inline-block;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 4px;
       background: var(--surface-subtle);
       color: var(--ink-secondary);
-      white-space: nowrap;
+      white-space: normal;
+      line-height: 1.35;
     }
 
     .status-badge.is-changed {
@@ -1060,6 +1100,17 @@
         width: 100%;
       }
 
+      .amend-table th:first-child,
+      .amend-table td:first-child {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .amend-badges {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
       .amend-row {
         border: 1px solid var(--hairline);
         border-radius: var(--radius-sm);
@@ -1279,7 +1330,7 @@
               </div>
               ${sourcesHtml}
               ${d.disclaimer ? `<p class="disclaimer">${esc(d.disclaimer)}</p>` : ""}
-              <p class="credit-colophon">Dikompilasi &amp; diberi bookmark oleh Julianda Rosyadi · <a href="https://iiijul.id/bookmarked-laws/" target="_blank" rel="noopener">iiijul.id</a></p>
+              <p class="credit-colophon">Dikompilasi &amp; diberi bookmark oleh Julianda Rosyadi · <a href="../index.html" target="_blank" rel="noopener">iiijul.id</a></p>
             </section>
           `;
 
@@ -1313,24 +1364,33 @@
                     <span class="chip" style="display:inline-flex;align-items:center;">Lihat / tutup</span>
                   </summary>
                   <div class="table-wrap" style="margin-top:14px;">
-                    <table>
+                    <table class="amend-table">
                       <thead>
                         <tr>
-                          <th>Pasal</th>
-                          <th>BAB</th>
-                          <th>Status</th>
+                          <th>Pasal &amp; Status</th>
                           <th>Keterangan</th>
                         </tr>
                       </thead>
                       <tbody>
                         ${d.amendments.map(a => {
                           const slugId = "pasal-" + a.pasal.replace("Pasal", "").trim().toLowerCase();
+                          const badges = String(a.status || "")
+                            .split(/\s*·\s*/)
+                            .filter(Boolean)
+                            .map(s => `<span class="status-badge is-changed">${esc(s)}</span>`)
+                            .join("");
                           return `
                             <tr class="amend-row" data-jump="${esc(slugId)}">
-                              <td class="pasal-jump">${esc(a.pasal)}${a.marker ? `<span class="marker">${esc(a.marker)}</span>` : ""}</td>
-                              <td class="bab-col">${esc(a.bab)}</td>
-                              <td><span class="status-badge is-changed">${esc(a.status)}</span></td>
-                              <td>${esc(a.note)}</td>
+                              <td>
+                                <div class="amend-meta">
+                                  <div class="amend-head-line">
+                                    <span class="pasal-jump">${esc(a.pasal)}${a.marker ? `<span class="marker">${esc(a.marker)}</span>` : ""}</span>
+                                    ${a.bab ? `<span class="amend-bab">${esc(a.bab)}</span>` : ""}
+                                  </div>
+                                  ${badges ? `<div class="amend-badges">${badges}</div>` : ""}
+                                </div>
+                              </td>
+                              <td class="amend-note">${esc(a.note)}</td>
                             </tr>
                           `;
                         }).join("")}
@@ -1501,7 +1561,7 @@
         html += `
           <footer class="page-colophon">
             <span>Bookmarked Laws · Dikompilasi oleh Julianda Rosyadi</span>
-            <a href="https://iiijul.id/bookmarked-laws/" target="_blank" rel="noopener">iiijul.id/bookmarked-laws</a>
+            <a href="../index.html" target="_blank" rel="noopener">iiijul.id/bookmarked-laws</a>
           </footer>
         `;
 
