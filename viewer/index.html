@@ -122,7 +122,7 @@
       align-items: center;
     }
 
-    .search-box svg {
+    .search-box > svg {
       position: absolute;
       left: 10px;
       color: var(--ink-muted);
@@ -142,8 +142,16 @@
       transition: border-color 150ms var(--ease);
     }
 
+    .search-input::-webkit-search-cancel-button,
+    .search-input::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+
     .search-input.has-nav {
-      padding-right: 106px;
+      width: 276px;
+      padding-right: 132px;
     }
 
     .search-input:focus {
@@ -168,12 +176,15 @@
       font-size: 11px;
       color: var(--ink-muted);
       font-variant-numeric: tabular-nums;
-      padding: 0 4px;
+      padding: 0 6px;
+      border-right: 1px solid var(--hairline);
+      margin-right: 2px;
       white-space: nowrap;
       pointer-events: none;
     }
 
     .search-step {
+      position: static;
       width: 24px;
       height: 24px;
       padding: 0;
@@ -186,6 +197,11 @@
       align-items: center;
       justify-content: center;
       transition: background-color 120ms var(--ease), color 120ms var(--ease);
+    }
+
+    .search-step svg {
+      position: static;
+      pointer-events: none;
     }
 
     .search-step:hover {
@@ -1214,10 +1230,13 @@
           <div class="search-nav" id="search-nav">
             <span class="search-count" id="search-count"></span>
             <button type="button" class="search-step" id="search-prev" title="Hasil sebelumnya (Shift+Enter)" aria-label="Hasil sebelumnya">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
             </button>
             <button type="button" class="search-step" id="search-next" title="Hasil berikutnya (Enter)" aria-label="Hasil berikutnya">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <button type="button" class="search-step" id="search-clear" title="Bersihkan pencarian (Esc)" aria-label="Bersihkan pencarian">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
           </div>
         </div>
@@ -1292,6 +1311,7 @@
       const elSearchCount = document.getElementById("search-count");
       const elSearchPrev = document.getElementById("search-prev");
       const elSearchNext = document.getElementById("search-next");
+      const elSearchClear = document.getElementById("search-clear");
       const elFilterStrip = document.getElementById("filter-strip");
       const elSidebar = document.getElementById("sidebar");
       const elTocToggle = document.getElementById("toc-toggle");
@@ -1747,6 +1767,16 @@
       }
       if (elSearchNext) {
         elSearchNext.addEventListener("click", () => focusMatch(state.matchIndex + 1, true));
+      }
+      if (elSearchClear) {
+        elSearchClear.addEventListener("click", () => {
+          elSearch.value = "";
+          state.query = "";
+          state.matchIndex = 0;
+          renderMain();
+          updateSearchNav(false);
+          elSearch.focus();
+        });
       }
 
       let searchTimer = null;
