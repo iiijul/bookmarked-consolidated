@@ -1151,19 +1151,36 @@
       .topbar-controls {
         width: 100%;
         gap: 6px;
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+
+      .btn-toc-mobile {
+        order: 1;
+        margin-right: auto;
+      }
+
+      .btn-html-dl,
+      .btn-primary {
+        order: 2;
       }
 
       .search-box {
-        order: 0;
-        flex: 1 1 auto;
+        order: 3;
+        flex: 1 1 100%;
+        width: 100%;
         min-width: 0;
       }
 
       .search-input {
         width: 100%;
         min-width: 0;
-        padding: 0 42px 0 30px;
+        padding: 0 10px 0 32px;
+      }
+
+      .search-input.has-nav {
+        width: 100%;
+        padding-right: 124px;
       }
 
       .btn-toc-mobile,
@@ -1335,7 +1352,7 @@
     </main>
   </div>
 
-  <script>
+  <script id="blv-app-script">
     (function () {
       const cfg = window.__BLV_CONFIG__ || {};
       const params = new URLSearchParams(window.location.search);
@@ -1981,25 +1998,64 @@
       if (elHtmlBtn) {
         elHtmlBtn.addEventListener("click", () => {
           if (!state.data) return;
+          const hadState = Boolean(state.filter !== "all" || state.query);
+          const prevFilter = state.filter;
+          const prevQuery = state.query;
+          const prevMatchIndex = state.matchIndex;
+
+          if (hadState) {
+            state.filter = "all";
+            state.query = "";
+            state.matchIndex = 0;
+            renderFilterStrip(state.data);
+            renderMain();
+          }
+
           const clone = document.documentElement.cloneNode(true);
-          const cMain = clone.querySelector("#main-content");
-          const cToc = clone.querySelector("#toc-list");
+
+          if (hadState) {
+            state.filter = prevFilter;
+            state.query = prevQuery;
+            state.matchIndex = prevMatchIndex;
+            renderFilterStrip(state.data);
+            renderMain();
+            updateSearchNav(false);
+          }
+
           const cSearch = clone.querySelector("#search-input");
+          const cSearchNav = clone.querySelector("#search-nav");
           const cCount = clone.querySelector("#search-count");
-          if (cMain) cMain.innerHTML = '<div class="empty-state">Memuat naskah peraturan…</div>';
-          if (cToc) cToc.innerHTML = "";
-          if (cSearch) cSearch.removeAttribute("value");
+          const cSidebar = clone.querySelector("#sidebar");
+          const cBackdrop = clone.querySelector("#toc-backdrop");
+          const cTocToggle = clone.querySelector("#toc-toggle");
+          const cBackLink = clone.querySelector("#back-link");
+
+          if (cSearch) {
+            cSearch.value = "";
+            cSearch.removeAttribute("value");
+            cSearch.classList.remove("has-nav");
+          }
+          if (cSearchNav) cSearchNav.classList.remove("open");
           if (cCount) cCount.textContent = "";
+          if (cSidebar) cSidebar.classList.remove("open");
+          if (cBackdrop) cBackdrop.classList.remove("open");
+          if (cTocToggle) cTocToggle.setAttribute("aria-expanded", "false");
+          if (cBackLink) cBackLink.setAttribute("href", "https://iiijul.id/bookmarked-laws/");
+
           clone.querySelectorAll("script").forEach(s => {
-            if (s.textContent && s.textContent.includes("__BLV_CONFIG__")) {
+            if (s.id !== "blv-app-script") {
               s.remove();
             }
           });
+
           const dataScript = document.createElement("script");
-          const safeJson = JSON.stringify(state.data).replace(/</g, "\\u003c");
+          const safeJson = JSON.stringify(state.data)
+            .replace(/</g, "\\u003c")
+            .replace(/\u2028/g, "\\u2028")
+            .replace(/\u2029/g, "\\u2029");
           dataScript.textContent = `window.__BLV_OFFLINE_DATA__ = ${safeJson};`;
-          const cBody = clone.querySelector("body");
-          if (cBody) cBody.insertBefore(dataScript, cBody.lastElementChild);
+          const cHead = clone.querySelector("head");
+          if (cHead) cHead.appendChild(dataScript);
 
           const htmlOut = "<!doctype html>\n" + clone.outerHTML;
           const blob = new Blob([htmlOut], { type: "text/html;charset=utf-8" });
