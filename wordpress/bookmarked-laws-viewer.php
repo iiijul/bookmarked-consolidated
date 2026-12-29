@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Bookmarked Laws HTML Preview
  * Description: Full-page Swiss-editorial HTML reader & bookmark preview for Indonesian legislation via [bookmarked_law_preview id="..."] shortcode.
- * Version: 1.2.3
+ * Version: 1.2.12
  * Author: Julianda Rosyadi
  */
 
@@ -41,7 +41,7 @@ function iiijul_bookmarked_law_fullpage_render() {
 
 	$config = array(
 		'doc'     => $doc_id,
-		'dataUrl' => plugins_url( 'data/' . rawurlencode( $doc_id ) . '.json?v=1.2.3', __FILE__ ),
+		'dataUrl' => plugins_url( 'data/' . rawurlencode( $doc_id ) . '.json?v=1.2.12', __FILE__ ),
 		'backUrl' => home_url( '/bookmarked-laws/' ),
 	);
 
@@ -65,7 +65,7 @@ function iiijul_bookmarked_law_preview_shortcode( $atts ) {
 	);
 
 	$doc_id   = sanitize_title( $atts['id'] );
-	$ver      = '1.2.3';
+	$ver      = '1.2.4';
 	$src_url  = plugins_url( 'viewer/index.html?doc=' . rawurlencode( $doc_id ) . '&v=' . $ver, __FILE__ );
 	$frame_id = 'blv-' . esc_attr( $doc_id );
 
