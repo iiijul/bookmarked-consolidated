@@ -18,7 +18,7 @@ bookmarked-consolidated/
 ├── index.html                  # Halaman indeks demo (siap GitHub Pages)
 ├── viewer/
 │   └── index.html              # Swiss Editorial HTML Reader (online & offline)
-├── data/                       # 8 contoh JSON peraturan domain publik (UU/PP/Perpres/PMK)
+├── data/                       # 9 contoh JSON peraturan domain publik (UU/PP/Perpres/PMK)
 ├── scripts/
 │   ├── build_preview_json.py   # Ekstraktor PDF -> JSON terstruktur (Mode A & B)
 │   ├── render_swiss_pdf.py     # Generator PDF Swiss Editorial + bookmark + audit
@@ -40,6 +40,7 @@ Seluruh naskah peraturan perundang-undangan resmi Republik Indonesia berstatus *
 | `perpres-16-2018-konsolidasi` | Perpres 16/2018 jo. Perpres 12/2021 jo. Perpres 46/2025 | Konsolidasi | 15 BAB, 109 Pasal (15 sisipan), 72 perubahan, 69 bookmark |
 | `pmk-62-2023-konsolidasi` | PMK 62/2023 jo. PMK 107/2024 jo. PMK 41/2026 | Konsolidasi | 11 BAB, 267 Pasal, 73 perubahan, Lampiran I–IV |
 | `uu-ite-konsolidasi` | UU ITE (UU 11/2008 jo. 19/2016 jo. 1/2024) | Konsolidasi | 13 BAB, 63 Pasal, 23 perubahan |
+| `uu-6-2023` | UU 6/2023 — Cipta Kerja (jo. Perppu 2/2022) *(catatan Putusan MK 168/PUU-XXI/2023, 112/PUU-XXIII/2025, 168, 203, & 213/PUU-XXIII/2025)* | Tunggal | 15 BAB, 186 Pasal, 1.127 hal., 99 bookmark |
 | `uu-1-2022` | UU 1/2022 — HKPD *(catatan Putusan MK 19/PUU-XXII/2024)* | Tunggal | 12 BAB, 193 Pasal, Penjelasan 193/193 |
 | `uu-17-2003` | UU 17/2003 — Keuangan Negara | Tunggal | 11 BAB, 39 Pasal, Penjelasan 39/39 |
 | `uu-1-2004` | UU 1/2004 — Perbendaharaan Negara | Tunggal | 14 BAB, 74 Pasal, Penjelasan 74/74 |
