@@ -1287,7 +1287,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-brand">
-        <a class="back-link" id="back-link" href="../index.html">← Bookmarked Laws</a>
+        <a class="back-link" id="back-link" href="https://iiijul.id/bookmarked-laws/">← Bookmarked Laws</a>
         <span class="topbar-title" id="topbar-title">Memuat peraturan…</span>
       </div>
       <div class="topbar-controls">
@@ -1560,7 +1560,7 @@
               </div>
               ${sourcesHtml}
               ${d.disclaimer ? `<p class="disclaimer">${esc(d.disclaimer)}</p>` : ""}
-              <p class="credit-colophon">Dikompilasi &amp; diberi bookmark oleh Julianda Rosyadi · <a href="../index.html" target="_blank" rel="noopener">iiijul.id</a></p>
+              <p class="credit-colophon">Dikompilasi &amp; diberi bookmark oleh Julianda Rosyadi · <a href="https://iiijul.id/bookmarked-laws/" target="_blank" rel="noopener">iiijul.id</a></p>
             </section>
           `;
 
@@ -1642,8 +1642,11 @@
             ...ch.pasals,
             ...ch.bagians.flatMap(b =>
               b.pasals.map((p, idx) =>
-                idx === 0 && !p.sectionHeading
-                  ? Object.assign({}, p, { sectionHeading: `${b.label} — ${b.title}` })
+                idx === 0
+                  ? Object.assign({}, p, {
+                      bagianId: b.id || "",
+                      sectionHeading: p.sectionHeading || `${b.label} — ${b.title}`
+                    })
                   : p
               )
             )
@@ -1668,8 +1671,8 @@
             }).join("");
 
             const bagianHtml = p.sectionHeading
-              ? `<div class="bagian-banner">${esc(p.sectionHeading)}</div>`
-              : "";
+              ? `<div class="bagian-banner"${p.bagianId ? ` id="${esc(p.bagianId)}"` : ""}>${esc(p.sectionHeading)}</div>`
+              : (p.bagianId ? `<div id="${esc(p.bagianId)}" style="scroll-margin-top:120px;"></div>` : "");
 
             const explBlocks = (d.penjelasan && d.penjelasan.pasalDemiPasal && d.penjelasan.pasalDemiPasal[p.id]) || [];
             const explHtml = explBlocks.length
@@ -1808,7 +1811,7 @@
         html += `
           <footer class="page-colophon">
             <span>Bookmarked Laws · Dikompilasi oleh Julianda Rosyadi</span>
-            <a href="../index.html" target="_blank" rel="noopener">iiijul.id/bookmarked-laws</a>
+            <a href="https://iiijul.id/bookmarked-laws/" target="_blank" rel="noopener">iiijul.id/bookmarked-laws</a>
           </footer>
         `;
 
@@ -1876,7 +1879,17 @@
         e.preventDefault();
         elTocList.querySelectorAll(".toc-link.active").forEach(n => n.classList.remove("active"));
         link.classList.add("active");
-        const target = document.getElementById(link.dataset.target);
+        let target = document.getElementById(link.dataset.target);
+        if (!target && (state.query || state.filter !== "all")) {
+          state.filter = "all";
+          state.query = "";
+          state.matchIndex = 0;
+          elSearch.value = "";
+          renderFilterStrip(state.data);
+          renderMain();
+          updateSearchNav(false);
+          target = document.getElementById(link.dataset.target);
+        }
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
         closeToc();
       });
